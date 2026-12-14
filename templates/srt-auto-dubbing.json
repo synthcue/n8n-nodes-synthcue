@@ -1,0 +1,37 @@
+{
+  "name": "SynthCue Node: Automated SRT-to-Audio Dubbing",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "t2-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "operation": "dubSrt",
+        "srtInputMode": "text",
+        "srtContent": "1\n00:00:00,200 --> 00:00:03,400\nWelcome to SynthCue timeline-matched dubbing.\n\n2\n00:00:03,800 --> 00:00:07,200\nEvery subtitle cue lands cleanly on its exact timestamp window.\n",
+        "voice": "am_michael",
+        "fitMode": "strict_speedup",
+        "maxSpeed": 1.25,
+        "format": "mp3",
+        "downloadAudio": true,
+        "binaryPropertyName": "data"
+      },
+      "id": "t2-synthcue",
+      "name": "SynthCue Dub SRT",
+      "type": "n8n-nodes-synthcue.synthCue",
+      "typeVersion": 1,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "SynthCue Dub SRT", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

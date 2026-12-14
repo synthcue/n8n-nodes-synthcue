@@ -1,0 +1,34 @@
+{
+  "name": "SynthCue Node: YouTube Shorts Multi-Scene Timeline + Captions",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "t1-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "operation": "renderTimeline",
+        "scenesJson": "[\n  {\n    \"id\": \"hook\",\n    \"voice\": \"youtube_hook\",\n    \"lang\": \"en-us\",\n    \"pause_after_ms\": 250,\n    \"text\": \"Stop paying $80 per million characters for automated video voiceovers.\"\n  },\n  {\n    \"id\": \"body\",\n    \"voice\": \"saas_narrator\",\n    \"lang\": \"en-us\",\n    \"pause_after_ms\": 280,\n    \"text\": \"SynthCue renders -14 LUFS audio, captions, and Partial Scene Cache in one node.\"\n  }\n]",
+        "fps": 30,
+        "format": "mp3",
+        "downloadAudio": true,
+        "binaryPropertyName": "data"
+      },
+      "id": "t1-synthcue",
+      "name": "SynthCue Render Timeline",
+      "type": "n8n-nodes-synthcue.synthCue",
+      "typeVersion": 1,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "SynthCue Render Timeline", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
