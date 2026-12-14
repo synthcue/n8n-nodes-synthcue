@@ -1,0 +1,8 @@
+credentials/
+nodes/
+scripts/
+templates/
+.github/
+tsconfig.json
+*.ts
+!*.d.ts

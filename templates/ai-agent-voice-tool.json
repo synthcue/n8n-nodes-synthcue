@@ -1,0 +1,47 @@
+{
+  "name": "SynthCue Node: AI Agent Voiceover Tool",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "t3-chat",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a video production assistant. Use the SynthCue tool to check voices, estimate costs, and generate -14 LUFS narration with captions."
+        }
+      },
+      "id": "t3-agent",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "operation": "generateSpeech",
+        "voice": "saas_narrator",
+        "format": "mp3",
+        "downloadAudio": false
+      },
+      "id": "t3-tool",
+      "name": "SynthCue Tool",
+      "type": "n8n-nodes-synthcue.synthCueTool",
+      "typeVersion": 1,
+      "position": [620, 520]
+    }
+  ],
+  "connections": {
+    "When chat message received": {
+      "main": [[{ "node": "AI Agent", "type": "main", "index": 0 }]]
+    },
+    "SynthCue Tool": {
+      "ai_tool": [[{ "node": "AI Agent", "type": "ai_tool", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}

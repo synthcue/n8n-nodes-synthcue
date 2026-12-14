@@ -1,0 +1,22 @@
+{
+	"node": "n8n-nodes-synthcue.synthCue",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["AI", "Development", "Utility"],
+	"subcategories": {
+		"AI": ["Root Nodes", "Tools", "Miscellaneous"]
+	},
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://synthcue.com/integrations/n8n"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://synthcue.com/docs"
+			}
+		]
+	},
+	"alias": ["TTS", "Text to Speech", "Voiceover", "Audio", "Remotion", "SRT", "Dubbing", "Captions"]
+}
