@@ -4,6 +4,8 @@ Official **n8n Community Node** for [SynthCue](https://synthcue.com) — program
 
 Supports **`usableAsTool: true`** so you can attach SynthCue directly to an **n8n AI Agent** node.
 
+[![Watch 45s SynthCue Pipeline Demo](https://synthcue.com/media/synthcue-demo-poster.webp)](https://synthcue.com/#demo)
+
 > Start free with **28,500 characters (~30 minutes of narration)** — no credit card required at [app.synthcue.com](https://app.synthcue.com).
 
 ## Installation
